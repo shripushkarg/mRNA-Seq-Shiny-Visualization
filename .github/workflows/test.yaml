@@ -1,0 +1,18 @@
+name: test
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  functions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - run: Rscript -e 'install.packages(c("shiny", "bslib", "DT", "ggplot2", "ggbeeswarm", "testthat"))'
+      - run: Rscript tests/testthat.R
+      - name: The app loads
+        run: Rscript -e 'app <- source("app.R")$value; stopifnot(inherits(app, "shiny.appobj"))'

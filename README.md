@@ -1,36 +1,37 @@
-# Overview
+# Huntington's disease RNA-seq explorer
 
-Shiny app to visualize mRNA-Seq expression data profiling Huntington's Disease vs neurologically normal individuals
+A Shiny app for exploring RNA-seq from post-mortem prefrontal cortex: 20 people with Huntington's disease (HD) and 49 neurologically normal controls. Data: [GSE64810](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE64810).
 
-Link to hosted webapp: https://shripushkar.shinyapps.io/mRNA-Seq-Shiny-Visualization/
+Hosted version: https://shripushkar.shinyapps.io/mRNA-Seq-Shiny-Visualization/
 
-## Tab 1: Sample Information Exploration
+## Run it
 
-Summary table to give an overview of each column
-Displays a table of data and histograms of numeric data
+```r
+install.packages(c("shiny", "bslib", "DT", "ggplot2", "ggbeeswarm"))
+shiny::runApp()
+```
 
-## Tab 2: Counts Matrix Exploration
+The data loads on its own. To explore a different dataset, open **Use your own data** in the sidebar.
 
-Provides a summary table of counts matrix table
-Scatter plot to show user input filtered genes
-Clustered heatmap of counts post-filter
-User selected PCA plot of first 5 PC's
+## Tabs
 
-## Tab 3: Differential Expression
+- **Samples:** column summary, full table, distributions by diagnosis
+- **Counts:** filter genes by variance and detection, then view diagnostics, a clustered heatmap, and PCA on any of the first five components
+- **Differential expression:** volcano plot, downloadable table, p-value and fold-change histograms
+- **Single gene:** expression by any sample variable as a box, violin or beeswarm plot
 
-Plot of user defined x or y axis variables with threshold colored p-adj data points
-Data table of resulting values after filtering by threshold
+## Your own files
 
-## Tab 4: Geneset Enrichment Analysis Exploration
+| File | Needs |
+|---|---|
+| Samples | First column matches the count column names, plus a text column with 2 to 4 groups |
+| Counts | Gene IDs first, then one numeric column per sample |
+| DE results | Gene IDs first, plus `log2FoldChange`, `pvalue` and `padj`. `symbol` is optional |
 
-Normalized enrichment score (NES) plot of up and down-regulated genes
-Table of results with filtering options and download feature
-NES scatterplot with threshold colored p-adj data points
-Files to Utilize App
+Labels on the differential expression tab say HD, so edit `R/functions.R` for other comparisons.
 
-## File upload for each tab:
-Counts.csv <br>
-DE.csv <br>
-Metadata.csv
+## Tests
 
-Data obtained from https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE64810
+```bash
+Rscript tests/testthat.R
+```
